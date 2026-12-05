@@ -1,7 +1,11 @@
+import json
+
+
 print("========================")
 print("PERSONAL EXPENSE TRACKER")
 print("========================\n")
-expenses_list = []
+with open("expenses.json" , "r") as file:
+    expenses_list = json.load(file)
 while True:
     
 
@@ -22,8 +26,9 @@ while True:
                 "amount" : amount,
                 "category" : category
         }
-        
         expenses_list.append(expense)
+        with open("expenses.json" , "w") as file:
+            json.dump(expenses_list ,file, indent = 4)
         print("Expense added successfully!\n")
         print(expenses_list)
 
@@ -90,6 +95,8 @@ while True:
             for expense in expenses_list:
                 if expense["name"] == name:
                     expenses_list.remove(expense)
+                    with open("expenses.json" , "w") as file:
+                        json.dump(expenses_list , file , indent = 4)
                     found = True
                     print("Expense deleted successfully!")
                     break
